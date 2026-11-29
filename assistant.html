@@ -502,16 +502,16 @@ try{
 var FN=(location.pathname.split('/').pop()||'index.html');
 function role(){return localStorage.getItem('obx-role')||''}
 var SETS={
- user:['index.html','app.html','track.html','tour.html','status.html','contract.html'],
- employee:['index.html','review.html','review-case.html','cases.html','track.html','status.html'],
- manager:null};
+ user:['index.html','app.html','track.html','tour.html','assistant.html','contract.html'],
+ employee:['index.html','review.html','review-case.html','cases.html','showroom.html'],
+ manager:['index.html','showroom.html','review.html','review-case.html','cases.html','analytics.html','status.html','assistant.html','architecture.html','security.html','docs.html']};
 var r=role();
 var key=(r==='manager'||r==='employee')?r:'user';
 document.querySelectorAll('.nav .links a').forEach(function(a){
  var m=/onboardx\/([a-z0-9-]+\.html)/.exec(a.getAttribute('href')||'');if(!m)return;
- var allow=(r==='manager')?true:(SETS[key].indexOf(m[1])>=0);
- if(!allow)a.style.display='none';
+ if(SETS[key].indexOf(m[1])<0)a.style.display='none';
 });
+if(key!=='user'){var nc=document.querySelector('.nav .navcta');if(nc)nc.style.display='none';}
 
 var lb2=document.querySelector('.nav .links');
 if(lb2){
@@ -540,12 +540,18 @@ if(lb2){
  pack();addEventListener('resize',pack);
 }
 
-var GUARD={'review.html':['employee','manager'],'review-case.html':['employee','manager'],'cases.html':['employee','manager'],'showroom.html':['manager'],'analytics.html':['manager']};
+var GUARD={'review.html':['employee','manager'],'review-case.html':['employee','manager'],'cases.html':['employee','manager'],'showroom.html':['employee','manager'],'analytics.html':['manager'],'status.html':['manager'],'architecture.html':['manager'],'security.html':['manager'],'docs.html':['manager'],'app.html':['user'],'track.html':['user']};
 var need=GUARD[FN];
-if(need&&need.indexOf(r)<0){
+if(need&&need.indexOf(key)<0){
  var o=document.createElement('div');
  o.style.cssText='position:fixed;inset:0;z-index:999;background:var(--bg,#0B1230);display:flex;align-items:center;justify-content:center;padding:20px';
- o.innerHTML='<div style="max-width:420px;text-align:center"><h2>هذه الصفحة للموظفين</h2><p style="color:var(--mut,#98A2B8);margin:10px 0 18px">سجّل دخولك بحساب موظف أو مدير عشان تفتحها.</p><a class="btn" href="https://ahmdelsayed.github.io/onboardx/index.html">تسجيل الدخول</a></div>';
+ if(need[0]==='user'){
+  o.innerHTML='<div style="max-width:420px;text-align:center"><h2>هذه الصفحة للعملاء</h2><p style="color:var(--mut,#98A2B8);margin:10px 0 18px">حساب الموظف أو المدير مخصص لمكتب المراجعة ولا يمكنه إنشاء طلبات تقسيط أو تتبعها من هنا.</p><a class="btn" href="https://ahmdelsayed.github.io/onboardx/review.html">مكتب المراجعة</a></div>';
+ }else if(need[0]==='manager'){
+  o.innerHTML='<div style="max-width:420px;text-align:center"><h2>هذه الصفحة للمدير</h2><p style="color:var(--mut,#98A2B8);margin:10px 0 18px">تحتاج حساب مدير عشان تفتحها.</p><a class="btn" href="https://ahmdelsayed.github.io/onboardx/index.html">تسجيل الدخول</a></div>';
+ }else{
+  o.innerHTML='<div style="max-width:420px;text-align:center"><h2>هذه الصفحة للموظفين</h2><p style="color:var(--mut,#98A2B8);margin:10px 0 18px">سجّل دخولك بحساب موظف أو مدير عشان تفتحها.</p><a class="btn" href="https://ahmdelsayed.github.io/onboardx/index.html">تسجيل الدخول</a></div>';
+ }
  document.body.appendChild(o);
 }
 var ctl=document.querySelector('.nav .ctl');
