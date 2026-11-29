@@ -345,7 +345,7 @@ body.app .foot{margin-top:0}
 
 <div class="card rv spot">
 <h2 style="margin-top:0">واجهات الـ API الحية</h2>
-<p>كل النداءات على أساس <code>https://ahmed2404843.app.n8n.cloud/webhook</code>. CORS مفتوح للعرض من أي دومين.</p>
+<p>كل النداءات على أساس <code>https://ahmedalsayed102005.app.n8n.cloud/webhook</code>. CORS مفتوح للعرض من أي دومين.</p>
 <table>
 <tr><th>الغرض</th><th>Method</th><th>Path</th></tr>
 <tr><td>استقبال طلب التحاق (OCR, تحقق, فحص, تقييم, قرار)</td><td>POST</td><td>/ox-intake</td></tr>
@@ -358,7 +358,7 @@ body.app .foot{margin-top:0}
 </div>
 <div class="card rv spot">
 <h2>مثال: إرسال طلب التحاق</h2>
-<pre>curl -X POST https://ahmed2404843.app.n8n.cloud/webhook/ox-intake \
+<pre>curl -X POST https://ahmedalsayed102005.app.n8n.cloud/webhook/ox-intake \
   -H 'Content-Type: application/json' \
   -d '{
     "merchant_id": "STORE-102",
@@ -373,7 +373,7 @@ body.app .foot{margin-top:0}
 </div>
 <div class="card rv spot">
 <h2>قرار المراجع</h2>
-<pre>curl -X POST https://ahmed2404843.app.n8n.cloud/webhook/ox-review-action \
+<pre>curl -X POST https://ahmedalsayed102005.app.n8n.cloud/webhook/ox-review-action \
   -H 'Content-Type: application/json' \
   -d '{"application_id":"OBX-...","reviewer":"reviewer@flexipay.demo","action":"APPROVE","reason":"documents verified"}'</pre>
 <p class="muted">action ∈ APPROVE | REJECT | MORE_INFO - السبب إلزامي (FR-23).</p>
@@ -486,7 +486,7 @@ var ctl=document.querySelector('.nav .ctl');
 if(ctl&&r){var chip=document.createElement('button');chip.className='ibtn';chip.type='button';chip.title='تسجيل خروج';
  chip.style.cssText='font-weight:700;font-size:12.5px;padding-inline:10px';
  chip.textContent={manager:'مدير',employee:'موظف',user:'عميل'}[r]||r;
- chip.onclick=function(){var t=localStorage.getItem('obx-token');if(t&&r!=='user')fetch('https://ahmed2404843.app.n8n.cloud/webhook/ox-logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t})});['obx-token','obx-name','obx-role'].forEach(function(k){localStorage.removeItem(k)});location.href='https://ahmdelsayed.github.io/onboardx/index.html';};
+ chip.onclick=function(){var t=localStorage.getItem('obx-token');if(t&&r!=='user')fetch('https://ahmedalsayed102005.app.n8n.cloud/webhook/ox-logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t})});['obx-token','obx-name','obx-role'].forEach(function(k){localStorage.removeItem(k)});location.href='https://ahmdelsayed.github.io/onboardx/index.html';};
  ctl.insertBefore(chip,ctl.firstChild);}
 if(/[?&]demo=1/.test(location.search)){var b=document.createElement('div');b.style.cssText='position:fixed;bottom:12px;inset-inline-start:12px;z-index:998;background:#B54708;color:#fff;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)';b.textContent='وضع العرض: بيانات تجريبية — الخدمة متوقفة مؤقتاً';document.body.appendChild(b);}
 }catch(e){}

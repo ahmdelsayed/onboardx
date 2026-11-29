@@ -368,7 +368,7 @@ function lab(m,k){return m[k]||k}
 function fmt(s){return s==null?'-':(s>=3600?(s/3600).toFixed(1)+' ساعة':s>=60?Math.round(s/60)+' دقيقة':Math.round(s)+' ثانية')}
 function loc(){return document.documentElement.lang==='en'?'en-GB':'ar-EG'}
 function go(){var id=document.getElementById('q').value.trim(),out=document.getElementById('out');if(!id){out.innerHTML='';return}out.textContent='جاري البحث...';
-fetch('https://ahmed2404843.app.n8n.cloud/webhook/ox-api-case?id='+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(d){if(!d.ok){out.innerHTML='<p>الطلب غير موجود.</p>';return}
+fetch('https://ahmedalsayed102005.app.n8n.cloud/webhook/ox-api-case?id='+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(d){if(!d.ok){out.innerHTML='<p>الطلب غير موجود.</p>';return}
 var tl=(d.timeline||[]).map(function(t){return '<tr><td>'+lab(EV,t.event)+'</td><td dir="ltr">'+new Date(t.at).toLocaleString(loc())+'</td></tr>'}).join('');
 var rv=(d.reviews||[]).map(function(r){return '<tr><td>'+lab(ST,r.action)+'</td><td>'+(r.reason||'')+'</td><td dir="ltr">'+new Date(r.at).toLocaleString(loc())+'</td></tr>'}).join('');
 var eff=((d.timeline||[]).filter(function(t){return String(t.event).indexOf('DECISION')===0}).pop()||{}).event||d.status;
@@ -482,7 +482,7 @@ var ctl=document.querySelector('.nav .ctl');
 if(ctl&&r){var chip=document.createElement('button');chip.className='ibtn';chip.type='button';chip.title='تسجيل خروج';
  chip.style.cssText='font-weight:700;font-size:12.5px;padding-inline:10px';
  chip.textContent={manager:'مدير',employee:'موظف',user:'عميل'}[r]||r;
- chip.onclick=function(){var t=localStorage.getItem('obx-token');if(t&&r!=='user')fetch('https://ahmed2404843.app.n8n.cloud/webhook/ox-logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t})});['obx-token','obx-name','obx-role'].forEach(function(k){localStorage.removeItem(k)});location.href='https://ahmdelsayed.github.io/onboardx/index.html';};
+ chip.onclick=function(){var t=localStorage.getItem('obx-token');if(t&&r!=='user')fetch('https://ahmedalsayed102005.app.n8n.cloud/webhook/ox-logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t})});['obx-token','obx-name','obx-role'].forEach(function(k){localStorage.removeItem(k)});location.href='https://ahmdelsayed.github.io/onboardx/index.html';};
  ctl.insertBefore(chip,ctl.firstChild);}
 if(/[?&]demo=1/.test(location.search)){var b=document.createElement('div');b.style.cssText='position:fixed;bottom:12px;inset-inline-start:12px;z-index:998;background:#B54708;color:#fff;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)';b.textContent='وضع العرض: بيانات تجريبية — الخدمة متوقفة مؤقتاً';document.body.appendChild(b);}
 }catch(e){}
