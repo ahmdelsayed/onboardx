@@ -320,6 +320,17 @@ body.app .foot{margin-top:0}
 .px-final:hover{box-shadow:0 22px 60px rgba(11,18,48,.3)}
 @media(max-width:900px){.px-prods{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.px-prods{grid-template-columns:repeat(2,1fr)}}
+
+.px-story{display:flex;align-items:stretch;gap:8px;margin-top:36px;position:relative}
+.px-scene{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:pxsceneglow 8s ease-in-out infinite;animation-delay:var(--d);transition:transform .18s,border-color .18s,background .18s}
+.px-scene svg{width:54px;height:54px}
+.px-scene span{font-size:12.5px;font-weight:700;color:#C9D3EE;text-align:center}
+.px-scene:hover{transform:translateY(-5px);border-color:rgba(125,165,255,.65);background:rgba(255,255,255,.09)}
+.px-arr{flex:none;align-self:center;animation:pxpulse 1.6s ease-in-out infinite}
+@keyframes pxsceneglow{0%,15%{border-color:rgba(125,165,255,.8);box-shadow:0 0 28px rgba(92,139,255,.35)}28%,100%{border-color:rgba(255,255,255,.13);box-shadow:none}}
+.px-pscan{animation:pxpscan 2.6s ease-in-out infinite}
+@keyframes pxpscan{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@media(max-width:900px){.px-story{flex-wrap:wrap}.px-scene{flex:1 1 42%}.px-arr{display:none}}
 </style>
 <style>/* Showroom theme: graphite + steel blue, amber ignition accent, finance trust green */
 :root{--bg:#F3F5F8;--bg2:#E6EAF0;--surface:#fff;--surface2:#F4F6F9;--ink:#0E1726;--ink2:#3B475B;--mut:#667389;--line:#DDE2EA;--line2:#EBEEF3;
@@ -374,10 +385,10 @@ body.app .foot{margin-top:0}
 <section class="px-hero"><div class="px-grid"></div><div class="px-glow g1"></div><div class="px-glow g2"></div>
 <div class="wrap px-heroin">
 <div class="px-hcopy">
-<span class="px-chip"><i></i>التحقق الرقمي للتقسيط في مصر</span>
-<h1>قسّط أي منتج <em>من موبايلك</em><br>في دقائق، مش أيام</h1>
-<p>التقسيط بقى ديجيتال: بدل الورق والانتظار، العميل يقدّم من مكانه لأي منتج - موبايل، أرض، أجهزة، عفش، عربية - والنظام يتحقق ويقيّم، والعقد مايتوقّعش غير بعد موافقة بشرية وموافقة العميل.</p>
-<div class="px-cta"><a class="px-btn p" href="https://ahmdelsayed.github.io/onboardx/login.html">تسجيل الدخول</a><a class="px-btn g" href="#how">شوف إزاي بيشتغل</a></div>
+<span class="px-chip"><i></i>منظومة رقمية للتقسيط - لأي قطاع في مصر</span>
+<h1>التحول <em>الرقمي</em> لعمليات التقسيط</h1>
+<p>من المستندات الورقية إلى عقد موقَّع، عبر تحقق آلي واعتماد بشري - لأي منتج يُباع بالتقسيط.</p>
+<div class="px-cta"><a class="px-btn p" href="https://ahmdelsayed.github.io/onboardx/login.html">تسجيل الدخول</a><a class="px-btn g" href="#how">تعرّف على آلية العمل</a></div>
 </div>
 <div class="px-ocr">
 <div class="px-stage">
@@ -402,35 +413,44 @@ body.app .foot{margin-top:0}
 <div class="px-f" style="--d:2.7s"><label>العنوان</label><span>١٢ شارع النموذج، القاهرة</span><i class="ok"></i></div>
 </div>
 </div>
-<p class="px-cap">توضيح ببيانات تجريبية بالكامل: العميل يصوّر البطاقة، والنظام يستخرج البيانات ويحوّلها لحقول جاهزة للمراجعة.</p>
+<p class="px-cap">عرض توضيحي ببيانات افتراضية: يلتقط العميل صورة البطاقة، فيستخرج النظام البيانات ويحوّلها إلى حقول جاهزة للمراجعة.</p>
 </div>
-</div><div class="px-prods">
-<div class="px-prod"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round"/></svg><span>موبايل</span></div>
+</div><div class="px-story">
+<div class="px-scene" style="--d:0s"><svg viewBox="0 0 48 48"><g transform="rotate(-7 22 24)"><rect x="8" y="7" width="24" height="32" rx="3" fill="rgba(255,255,255,.06)" stroke="url(#pxg)" stroke-width="1.6"/><line x1="13" y1="15" x2="27" y2="15" stroke="#5C8BFF" stroke-width="1.6" stroke-linecap="round"/><line x1="13" y1="20" x2="27" y2="20" stroke="#8FA3C8" stroke-width="1.4" stroke-linecap="round"/><line x1="13" y1="25" x2="24" y2="25" stroke="#8FA3C8" stroke-width="1.4" stroke-linecap="round"/></g><g transform="rotate(6 30 26)"><rect x="22" y="10" width="22" height="30" rx="3" fill="#101A3C" stroke="url(#pxg)" stroke-width="1.6"/><rect x="26" y="14" width="7" height="8" rx="1.5" fill="none" stroke="#8FA3C8" stroke-width="1.3"/><line x1="26" y1="26" x2="40" y2="26" stroke="#8FA3C8" stroke-width="1.3" stroke-linecap="round"/><line x1="26" y1="30" x2="38" y2="30" stroke="#8FA3C8" stroke-width="1.3" stroke-linecap="round"/><line x1="26" y1="34" x2="39" y2="34" stroke="#8FA3C8" stroke-width="1.3" stroke-linecap="round"/></g></svg><span>مستندات ورقية</span></div>
+<svg class="px-arr" viewBox="0 0 24 24" width="22" height="22"><path d="M14 5l-7 7 7 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="px-scene" style="--d:2s"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4.5" fill="rgba(255,255,255,.06)" stroke="url(#pxg)" stroke-width="1.8"/><rect x="18" y="10" width="12" height="8" rx="1.8" fill="none" stroke="#8FA3C8" stroke-width="1.3"/><line class="px-pscan" x1="16" y1="14" x2="32" y2="14" stroke="#67E8F9" stroke-width="1.8" stroke-linecap="round"/><rect x="18" y="22" width="12" height="3.4" rx="1.7" fill="#5C8BFF" opacity=".85"/><rect x="18" y="28" width="12" height="3.4" rx="1.7" fill="#5C8BFF" opacity=".6"/><rect x="18" y="34" width="12" height="3.4" rx="1.7" fill="#5C8BFF" opacity=".4"/></svg><span>تحقق رقمي</span></div>
+<svg class="px-arr" viewBox="0 0 24 24" width="22" height="22"><path d="M14 5l-7 7 7 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="px-scene" style="--d:4s"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><path d="M9 40c2-9 8-12 15-12s13 3 15 12" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round"/><circle cx="35" cy="35" r="8.5" fill="#12B76A"/><path d="M31 35l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>اعتماد بشري</span></div>
+<svg class="px-arr" viewBox="0 0 24 24" width="22" height="22"><path d="M14 5l-7 7 7 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="px-scene" style="--d:6s"><svg viewBox="0 0 48 48"><rect x="11" y="5" width="26" height="38" rx="3.5" fill="rgba(255,255,255,.06)" stroke="url(#pxg)" stroke-width="1.8"/><line x1="16" y1="13" x2="32" y2="13" stroke="#5C8BFF" stroke-width="1.6" stroke-linecap="round"/><line x1="16" y1="18" x2="32" y2="18" stroke="#8FA3C8" stroke-width="1.4" stroke-linecap="round"/><line x1="16" y1="23" x2="29" y2="23" stroke="#8FA3C8" stroke-width="1.4" stroke-linecap="round"/><path d="M16 33c2-3 4 1 6-2s4 2 6-1" fill="none" stroke="#E7ECFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="33" cy="34" r="7" fill="none" stroke="#FFC24B" stroke-width="1.8"/><path d="M30.5 34l2 2 3.5-4" fill="none" stroke="#FFC24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>عقد موقَّع</span></div>
+</div>
+<div class="px-prods">
+<div class="px-prod"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round"/></svg><span>هواتف محمولة</span></div>
 <div class="px-prod"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linejoin="round"/></svg><span>عقار أو أرض</span></div>
 <div class="px-prod"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><circle cx="12" cy="13.5" r="4.5" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><line x1="7" y1="6" x2="9" y2="6" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round"/></svg><span>أجهزة منزلية</span></div>
-<div class="px-prod"><svg viewBox="0 0 24 24"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linejoin="round"/></svg><span>عفش</span></div>
-<div class="px-prod"><svg viewBox="0 0 24 24"><path d="M4 16l1.5-5A2.5 2.5 0 0 1 8 9h8a2.5 2.5 0 0 1 2.5 2L20 16" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="15.5" width="18" height="4.5" rx="2" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><circle cx="7.5" cy="20" r="1.4" fill="url(#pxg)"/><circle cx="16.5" cy="20" r="1.4" fill="url(#pxg)"/></svg><span>عربية</span></div>
-<div class="px-prod more"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="url(#pxg)" stroke-width="2.2" stroke-linecap="round"/></svg><span>وأي حاجة تانية</span></div>
+<div class="px-prod"><svg viewBox="0 0 24 24"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linejoin="round"/></svg><span>أثاث</span></div>
+<div class="px-prod"><svg viewBox="0 0 24 24"><path d="M4 16l1.5-5A2.5 2.5 0 0 1 8 9h8a2.5 2.5 0 0 1 2.5 2L20 16" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="15.5" width="18" height="4.5" rx="2" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><circle cx="7.5" cy="20" r="1.4" fill="url(#pxg)"/><circle cx="16.5" cy="20" r="1.4" fill="url(#pxg)"/></svg><span>سيارات</span></div>
+<div class="px-prod more"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="url(#pxg)" stroke-width="2.2" stroke-linecap="round"/></svg><span>وقطاعات أخرى</span></div>
 </div>
-<p class="px-prodcap">نفس النظام لأي منتج بيتباع بالتقسيط</p>
+<p class="px-prodcap">منظومة واحدة لأي منتج يُباع بالتقسيط</p>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DA5FF"/><stop offset="1" stop-color="#C4A6FF"/></linearGradient></defs></svg></section>
 <main class="wrap">
-<section class="px-sec" id="how"><span class="eyebrow"><i></i>إزاي بيشتغل</span><h2>أربع خطوات من الطلب للعقد</h2>
+<section class="px-sec" id="how"><span class="eyebrow"><i></i>آلية العمل</span><h2>أربع خطوات من الطلب للعقد</h2>
 <div class="px-steps">
-<div class="px-step"><i class="px-n">1</i><h3>العميل يقدّم</h3><p>يصوّر البطاقة من الوش والضهر وياخد سيلفي من موبايله، ويكتب بياناته وتفاصيل التقسيط.</p></div>
-<div class="px-step"><i class="px-n">2</i><h3>النظام يتحقق ويقيّم</h3><p>قراءة البطاقة بالـ OCR، مطابقة الوجه، فحص قوائم العقوبات، وتقييم وتوصية مبدئية - بدون موافقة أو رفض تلقائي.</p></div>
-<div class="px-step"><i class="px-n">3</i><h3>الموظف يراجع ويقرر</h3><p>موظف المراجعة يشوف الملف كامل: المستندات، نتائج الفحوصات، والتوصية - وياخد القرار النهائي بنفسه.</p></div>
-<div class="px-step"><i class="px-n">4</i><h3>العقد والاستلام</h3><p>عند الموافقة يتولّد العقد جاهز للطباعة، والعميل يتابع كل خطوة لحد الاستلام.</p></div>
+<div class="px-step"><i class="px-n">1</i><h3>تقديم الطلب</h3><p>يلتقط العميل صورة بطاقة الهوية وصورة شخصية، ويدخل بياناته وتفاصيل خطة التقسيط.</p></div>
+<div class="px-step"><i class="px-n">2</i><h3>التحقق والتقييم الآلي</h3><p>قراءة بطاقة الهوية بتقنية OCR، ومطابقة الوجه، وفحص قوائم العقوبات، مع تقييم وتوصية مبدئية - دون قبول أو رفض آلي.</p></div>
+<div class="px-step"><i class="px-n">3</i><h3>المراجعة البشرية</h3><p>يطّلع موظف المراجعة على الملف كاملاً: المستندات ونتائج الفحوصات والتوصية، ويتخذ القرار النهائي بنفسه.</p></div>
+<div class="px-step"><i class="px-n">4</i><h3>التعاقد والاستلام</h3><p>عند الموافقة يُصدر العقد جاهزاً للطباعة، ويتابع العميل كل خطوة حتى الاستلام.</p></div>
 </div></section>
-<section class="px-sec"><span class="eyebrow"><i></i>ليه OnboardX؟</span>
+<section class="px-sec"><span class="eyebrow"><i></i>لماذا OnboardX؟</span>
 <div class="px-why">
-<div class="px-human"><h2>كل حالة بيراجعها إنسان</h2><p>الذكاء الاصطناعي عندنا بيوصي بس. مفيش موافقة تلقائية، ومفيش رفض تلقائي. القرار النهائي دايماً لموظف المراجعة - والعقد مايتوقّعش غير بعد موافقته وموافقة العميل.</p></div>
+<div class="px-human"><h2>اعتماد بشري لكل حالة</h2><p>لا قرارات آلية: الذكاء الاصطناعي يقدّم توصية فقط، والموافقة والرفض بيد موظف المراجعة، ولا يُوقَّع العقد إلا بعد اعتماده وموافقة العميل.</p></div>
 <div class="px-mini">
 <div class="px-mcard"><h3>مصمم لمصر</h3><p>العربية أولاً، واجهة كاملة بالاتجاهين، ووضع ليلي ونهاري.</p></div>
 <div class="px-mcard"><h3>خصوصية البيانات</h3><p>أرقام قومية مقنّعة، ومستندات محفوظة بصلاحيات وصول محددة.</p></div>
 </div>
 </div></section>
-<section class="px-sec px-final"><h2>جاهز تبدأ؟</h2><p>سجّل دخولك كعميل أو موظف أو مدير - كل دور ليه منطقته الخاصة.</p><a class="px-btn p" href="https://ahmdelsayed.github.io/onboardx/login.html">تسجيل الدخول</a></section>
+<section class="px-sec px-final"><h2>جاهز للانطلاق؟</h2><p>سجِّل الدخول كعميل أو موظف أو مدير؛ فلكل دور مساحته الخاصة.</p><a class="px-btn p" href="https://ahmdelsayed.github.io/onboardx/login.html">تسجيل الدخول</a></section>
 </main>
 <style>
 .px-hero{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% -10%,rgba(92,139,255,.28),transparent 60%),radial-gradient(900px 500px at 10% 110%,rgba(164,123,255,.22),transparent 55%),linear-gradient(180deg,#0B1230,#0D1740 60%,#0B1230);color:#fff;padding:64px 0 56px}
@@ -513,6 +533,36 @@ var st=document.querySelectorAll('.stepper i');if(st.length){var ids=['stepConse
 })();
 </script><script>(function(){
 var D={
+"منظومة رقمية للتقسيط - لأي قطاع في مصر": "A digital installment platform - for any sector in Egypt",
+"التحول": "The",
+"الرقمي": "digital",
+"لعمليات التقسيط": "transformation of installment financing",
+"من المستندات الورقية إلى عقد موقَّع، عبر تحقق آلي واعتماد بشري - لأي منتج يُباع بالتقسيط.": "From paper documents to a signed contract, through automated verification and human approval - for any product sold on installments.",
+"تعرّف على آلية العمل": "Explore how it works",
+"مستندات ورقية": "Paper documents",
+"تحقق رقمي": "Digital verification",
+"اعتماد بشري": "Human approval",
+"عقد موقَّع": "Signed contract",
+"آلية العمل": "How it works",
+"تقديم الطلب": "Application",
+"يلتقط العميل صورة بطاقة الهوية وصورة شخصية، ويدخل بياناته وتفاصيل خطة التقسيط.": "The customer captures their ID and a selfie, and enters their details and installment plan.",
+"التحقق والتقييم الآلي": "Automated verification and scoring",
+"قراءة بطاقة الهوية بتقنية OCR، ومطابقة الوجه، وفحص قوائم العقوبات، مع تقييم وتوصية مبدئية - دون قبول أو رفض آلي.": "OCR reads the ID, the face is matched, sanctions lists are screened, and a score and preliminary recommendation are produced - never auto-approved or auto-rejected.",
+"المراجعة البشرية": "Human review",
+"يطّلع موظف المراجعة على الملف كاملاً: المستندات ونتائج الفحوصات والتوصية، ويتخذ القرار النهائي بنفسه.": "The reviewer sees the full file: documents, check results, and the recommendation - and makes the final decision themselves.",
+"التعاقد والاستلام": "Contract and handover",
+"عند الموافقة يُصدر العقد جاهزاً للطباعة، ويتابع العميل كل خطوة حتى الاستلام.": "On approval the contract is issued ready to print, and the customer follows every step until handover.",
+"لماذا OnboardX؟": "Why OnboardX?",
+"اعتماد بشري لكل حالة": "Human approval for every case",
+"لا قرارات آلية: الذكاء الاصطناعي يقدّم توصية فقط، والموافقة والرفض بيد موظف المراجعة، ولا يُوقَّع العقد إلا بعد اعتماده وموافقة العميل.": "No automatic decisions: the AI only recommends, approvals and rejections belong to a human reviewer, and the contract is signed only after their approval and the customer's approval.",
+"جاهز للانطلاق؟": "Ready to start?",
+"سجِّل الدخول كعميل أو موظف أو مدير؛ فلكل دور مساحته الخاصة.": "Log in as a customer, employee, or manager - each role has its own area.",
+"عرض توضيحي ببيانات افتراضية: يلتقط العميل صورة البطاقة، فيستخرج النظام البيانات ويحوّلها إلى حقول جاهزة للمراجعة.": "Illustration with fictional data: the customer captures the ID, and the system extracts the data into fields ready for review.",
+"منظومة واحدة لأي منتج يُباع بالتقسيط": "One platform for anything sold on installments",
+"هواتف محمولة": "Mobile phones",
+"أثاث": "Furniture",
+"سيارات": "Cars",
+"وقطاعات أخرى": "And other sectors",
 "التحقق الرقمي للتقسيط في مصر": "Digital onboarding for installments in Egypt",
 "قسّط أي منتج": "Finance any product",
 "التقسيط بقى ديجيتال: بدل الورق والانتظار، العميل يقدّم من مكانه لأي منتج - موبايل، أرض، أجهزة، عفش، عربية - والنظام يتحقق ويقيّم، والعقد مايتوقّعش غير بعد موافقة بشرية وموافقة العميل.": "Installments went digital: instead of paper and waiting, the customer applies from anywhere for any product - a phone, land, appliances, furniture, a car - the system verifies and scores, and the contract is signed only after a human approval and the customer's approval.",
