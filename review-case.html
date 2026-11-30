@@ -431,6 +431,7 @@ var DEMO_CASE={"ok": true, "case": {"application_id": "OBX-DEMO01", "state": "IN
   var st=STS2[cs.state]||[cs.state||'',''];
   h+='<div class="sumhead '+st[1]+'"><div class="big">'+esc(st[0])+'</div><div>رقم الطلب: <b dir="ltr">'+esc(cs.application_id)+'</b></div></div>';
   h+='<p class="muted">العميل: '+esc(cs.full_name_ar||'-')+((cs.national_id||cs.masked_id)?' &nbsp; <span dir="ltr">'+esc(cs.national_id||cs.masked_id)+'</span>':'')+'</p>';
+  if(d.me&&d.me.role==='manager')h+='<p class="muted">التواصل (للمدير فقط): موبايل <span dir="ltr">'+esc(cs.phone||'غير مسجل')+'</span> &nbsp; بريد <span dir="ltr">'+esc(cs.email||'غير مسجل')+'</span></p>';
   h+='<div class="kv"><div><span>السيارة</span><b>'+esc(cs.car_label||'-')+'</b></div><div><span>السعر</span><b>'+egp(cs.price_egp)+'</b></div><div><span>الدفعة المقدمة</span><b>'+egp(cs.down_payment_egp)+'</b></div><div><span>القسط الشهري</span><b>'+egp(cs.monthly_egp)+'</b></div><div><span>المدة</span><b>'+(cs.months!=null?cs.months:'-')+' شهر</b></div><div><span>وقت التقديم</span><b>'+dt(cs.created_at)+'</b></div></div>';
   h+='<h3>صور البطاقة والسيلفي</h3>';
   if(d.images&&(d.images.front||d.images.back||d.images.selfie)){
