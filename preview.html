@@ -292,15 +292,34 @@ body.app .foot{margin-top:0}
 .flow>h3::before{content:'';display:block;width:34px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--brand),var(--brand2));margin-bottom:12px}
 .steps>.step .sico{margin-bottom:var(--s3)}.steps>.step b .n{display:none}
 
-.px-car{position:relative;width:min(600px,86%);margin:30px auto -6px;filter:drop-shadow(0 18px 40px rgba(92,139,255,.25))}
-.px-car svg{width:100%;height:auto;display:block}
-.px-carbob{animation:pxbob 3.6s ease-in-out infinite}
-@keyframes pxbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.px-spin{animation:pxspin 2.4s linear infinite}
-@keyframes pxspin{to{transform:rotate(360deg)}}
-.px-road{animation:pxroad 1.4s linear infinite}
-@keyframes pxroad{to{transform:translateX(-80px)}}
-@media(max-width:560px){.px-car{width:96%}}
+
+
+
+
+
+
+
+
+@media(max-width:560px){}
+
+.px-prods{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:38px;position:relative}
+.px-prod{display:flex;flex-direction:column;align-items:center;gap:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:16px 8px;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+.px-prod svg{width:30px;height:30px}
+.px-prod span{font-size:12.5px;font-weight:700;color:#C9D3EE}
+.px-prod:hover{transform:translateY(-5px);border-color:rgba(125,165,255,.65);background:rgba(255,255,255,.09);box-shadow:0 16px 34px rgba(3,8,26,.5)}
+.px-prodcap{text-align:center;margin:14px 0 0;font-size:12.5px;color:#8FA3C8}
+.px-mcard{transition:transform .18s,box-shadow .18s,border-color .18s}
+.px-mcard:hover{transform:translateY(-4px);border-color:rgba(92,139,255,.55);box-shadow:0 16px 38px rgba(11,18,48,.15)}
+.px-human{transition:box-shadow .18s,border-color .18s;border:1px solid transparent}
+.px-human:hover{border-color:rgba(125,165,255,.5);box-shadow:0 18px 46px rgba(11,18,48,.35)}
+.px-idcard{transition:transform .18s,box-shadow .18s,border-color .18s}
+.px-idcard:hover{transform:translateY(-3px);border-color:rgba(103,232,249,.55);box-shadow:0 28px 64px rgba(3,8,26,.6)}
+.px-f{transition:border-color .18s,background .18s}
+.px-f:hover{border-color:rgba(103,232,249,.6);background:rgba(255,255,255,.1)}
+.px-final{transition:box-shadow .2s}
+.px-final:hover{box-shadow:0 22px 60px rgba(11,18,48,.3)}
+@media(max-width:900px){.px-prods{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.px-prods{grid-template-columns:repeat(2,1fr)}}
 </style>
 <style>/* Showroom theme: graphite + steel blue, amber ignition accent, finance trust green */
 :root{--bg:#F3F5F8;--bg2:#E6EAF0;--surface:#fff;--surface2:#F4F6F9;--ink:#0E1726;--ink2:#3B475B;--mut:#667389;--line:#DDE2EA;--line2:#EBEEF3;
@@ -355,9 +374,9 @@ body.app .foot{margin-top:0}
 <section class="px-hero"><div class="px-grid"></div><div class="px-glow g1"></div><div class="px-glow g2"></div>
 <div class="wrap px-heroin">
 <div class="px-hcopy">
-<span class="px-chip"><i></i>التحقق الرقمي لمعارض السيارات في مصر</span>
-<h1>قسّط سيارتك <em>من موبايلك</em><br>في دقائق، مش أيام</h1>
-<p>صوّر البطاقة، خد سيلفي، وقدّم طلبك من مكانك. الذكاء الاصطناعي يقرأ ويتحقق ويقيّم - وكل قرار نهائي بيتاخد بيد إنسان.</p>
+<span class="px-chip"><i></i>التحقق الرقمي للتقسيط في مصر</span>
+<h1>قسّط أي منتج <em>من موبايلك</em><br>في دقائق، مش أيام</h1>
+<p>التقسيط بقى ديجيتال: بدل الورق والانتظار، العميل يقدّم من مكانه لأي منتج - موبايل، أرض، أجهزة، عفش، عربية - والنظام يتحقق ويقيّم، والعقد مايتوقّعش غير بعد موافقة بشرية وموافقة العميل.</p>
 <div class="px-cta"><a class="px-btn p" href="https://ahmdelsayed.github.io/onboardx/login.html">تسجيل الدخول</a><a class="px-btn g" href="#how">شوف إزاي بيشتغل</a></div>
 </div>
 <div class="px-ocr">
@@ -385,27 +404,16 @@ body.app .foot{margin-top:0}
 </div>
 <p class="px-cap">توضيح ببيانات تجريبية بالكامل: العميل يصوّر البطاقة، والنظام يستخرج البيانات ويحوّلها لحقول جاهزة للمراجعة.</p>
 </div>
-</div><div class="px-car"><svg viewBox="0 0 560 210" aria-label="سيارة">
-<defs>
-<linearGradient id="pxcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DA5FF"/><stop offset="1" stop-color="#B18CFF"/></linearGradient>
-<linearGradient id="pxglass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22336B"/><stop offset="1" stop-color="#141F45"/></linearGradient>
-</defs>
-<ellipse cx="282" cy="182" rx="245" ry="13" fill="#050A1C" opacity=".5"/>
-<g class="px-carbob">
-<path d="M26 156 C24 136 38 124 64 118 C96 111 128 106 156 102 C176 72 196 54 224 50 L330 46 C356 46 376 58 392 76 C408 92 424 100 448 104 C492 110 528 122 534 140 C537 148 536 154 534 158 L500 162 A34 34 0 0 0 436 162 L214 162 A34 34 0 0 0 150 162 L30 162 Z" fill="url(#pxcb)"/>
-<path d="M26 156 C24 136 38 124 64 118 C96 111 128 106 156 102 L400 96 C424 100 448 104 448 104 C492 110 528 122 534 140 C537 148 536 154 534 158 L500 162 A34 34 0 0 0 436 162 L214 162 A34 34 0 0 0 150 162 L30 162 Z" fill="#0B1230" opacity=".18"/>
-<path d="M172 100 C188 72 204 59 224 56 L262 54 L262 100 Z" fill="url(#pxglass)"/>
-<path d="M272 54 L322 52 C344 52 360 62 374 78 L382 96 L272 100 Z" fill="url(#pxglass)"/>
-<rect x="258" y="52" width="8" height="50" rx="3" fill="#0B1230" opacity=".55"/>
-<ellipse cx="516" cy="133" rx="12" ry="6" fill="#FFE9A8"/>
-<ellipse cx="516" cy="133" rx="22" ry="11" fill="#FFC24B" opacity=".28"/>
-<rect x="28" y="130" width="14" height="7" rx="3.5" fill="#FF6B6B"/>
-<rect x="330" y="108" width="34" height="6" rx="3" fill="#0B1230" opacity=".35"/>
-<g><circle cx="182" cy="162" r="30" fill="#0D1734" stroke="#31427C" stroke-width="3"/><circle cx="182" cy="162" r="12" fill="url(#pxcb)"/><g class="px-spin" style="transform-origin:182px 162px"><path d="M182 138v48M158 162h48M165 145l34 34M199 145l-34 34" stroke="#31427C" stroke-width="3"/></g></g>
-<g><circle cx="468" cy="162" r="30" fill="#0D1734" stroke="#31427C" stroke-width="3"/><circle cx="468" cy="162" r="12" fill="url(#pxcb)"/><g class="px-spin" style="transform-origin:468px 162px"><path d="M468 138v48M444 162h48M451 145l34 34M485 145l-34 34" stroke="#31427C" stroke-width="3"/></g></g>
-</g>
-<g class="px-road"><rect x="30" y="192" width="46" height="4" rx="2" fill="#3A4DB0"/><rect x="110" y="192" width="46" height="4" rx="2" fill="#3A4DB0"/><rect x="190" y="192" width="46" height="4" rx="2" fill="#3A4DB0"/><rect x="270" y="192" width="46" height="4" rx="2" fill="#3A4DB0"/><rect x="350" y="192" width="46" height="4" rx="2" fill="#3A4DB0"/><rect x="430" y="192" width="46" height="4" rx="2" fill="#3A4DB0"/><rect x="510" y="192" width="46" height="4" rx="2" fill="#3A4DB0"/></g>
-</svg></div></section>
+</div><div class="px-prods">
+<div class="px-prod"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round"/></svg><span>موبايل</span></div>
+<div class="px-prod"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linejoin="round"/></svg><span>عقار أو أرض</span></div>
+<div class="px-prod"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><circle cx="12" cy="13.5" r="4.5" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><line x1="7" y1="6" x2="9" y2="6" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round"/></svg><span>أجهزة منزلية</span></div>
+<div class="px-prod"><svg viewBox="0 0 24 24"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linejoin="round"/></svg><span>عفش</span></div>
+<div class="px-prod"><svg viewBox="0 0 24 24"><path d="M4 16l1.5-5A2.5 2.5 0 0 1 8 9h8a2.5 2.5 0 0 1 2.5 2L20 16" fill="none" stroke="url(#pxg)" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="15.5" width="18" height="4.5" rx="2" fill="none" stroke="url(#pxg)" stroke-width="1.8"/><circle cx="7.5" cy="20" r="1.4" fill="url(#pxg)"/><circle cx="16.5" cy="20" r="1.4" fill="url(#pxg)"/></svg><span>عربية</span></div>
+<div class="px-prod more"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="url(#pxg)" stroke-width="2.2" stroke-linecap="round"/></svg><span>وأي حاجة تانية</span></div>
+</div>
+<p class="px-prodcap">نفس النظام لأي منتج بيتباع بالتقسيط</p>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DA5FF"/><stop offset="1" stop-color="#C4A6FF"/></linearGradient></defs></svg></section>
 <main class="wrap">
 <section class="px-sec" id="how"><span class="eyebrow"><i></i>إزاي بيشتغل</span><h2>أربع خطوات من الطلب للعقد</h2>
 <div class="px-steps">
@@ -416,7 +424,7 @@ body.app .foot{margin-top:0}
 </div></section>
 <section class="px-sec"><span class="eyebrow"><i></i>ليه OnboardX؟</span>
 <div class="px-why">
-<div class="px-human"><h2>كل حالة بيراجعها إنسان</h2><p>الذكاء الاصطناعي عندنا بيوصي بس. مفيش موافقة تلقائية، ومفيش رفض تلقائي. القرار النهائي دايماً لموظف المراجعة - وبيتسجّل باسمه.</p></div>
+<div class="px-human"><h2>كل حالة بيراجعها إنسان</h2><p>الذكاء الاصطناعي عندنا بيوصي بس. مفيش موافقة تلقائية، ومفيش رفض تلقائي. القرار النهائي دايماً لموظف المراجعة - والعقد مايتوقّعش غير بعد موافقته وموافقة العميل.</p></div>
 <div class="px-mini">
 <div class="px-mcard"><h3>مصمم لمصر</h3><p>العربية أولاً، واجهة كاملة بالاتجاهين، ووضع ليلي ونهاري.</p></div>
 <div class="px-mcard"><h3>خصوصية البيانات</h3><p>أرقام قومية مقنّعة، ومستندات محفوظة بصلاحيات وصول محددة.</p></div>
@@ -505,6 +513,17 @@ var st=document.querySelectorAll('.stepper i');if(st.length){var ids=['stepConse
 })();
 </script><script>(function(){
 var D={
+"التحقق الرقمي للتقسيط في مصر": "Digital onboarding for installments in Egypt",
+"قسّط أي منتج": "Finance any product",
+"التقسيط بقى ديجيتال: بدل الورق والانتظار، العميل يقدّم من مكانه لأي منتج - موبايل، أرض، أجهزة، عفش، عربية - والنظام يتحقق ويقيّم، والعقد مايتوقّعش غير بعد موافقة بشرية وموافقة العميل.": "Installments went digital: instead of paper and waiting, the customer applies from anywhere for any product - a phone, land, appliances, furniture, a car - the system verifies and scores, and the contract is signed only after a human approval and the customer's approval.",
+"موبايل": "Phones",
+"عقار أو أرض": "Property or land",
+"أجهزة منزلية": "Home appliances",
+"عفش": "Furniture",
+"عربية": "Cars",
+"وأي حاجة تانية": "And anything else",
+"نفس النظام لأي منتج بيتباع بالتقسيط": "The same system for anything sold on installments",
+"الذكاء الاصطناعي عندنا بيوصي بس. مفيش موافقة تلقائية، ومفيش رفض تلقائي. القرار النهائي دايماً لموظف المراجعة - والعقد مايتوقّعش غير بعد موافقته وموافقة العميل.": "Our AI only recommends. No automatic approvals, no automatic rejections. The final decision always belongs to a human reviewer - and the contract is signed only after their approval and the customer's approval.",
 "التحقق الرقمي لمعارض السيارات في مصر": "Digital onboarding for Egypt's car showrooms",
 "قسّط سيارتك": "Finance your car",
 "من موبايلك": "from your phone",
