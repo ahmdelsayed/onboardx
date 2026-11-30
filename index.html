@@ -488,11 +488,11 @@ body.app .foot{margin-top:0}
 @keyframes pxscan{0%,100%{top:10%}50%{top:88%}}
 .px-flow-arrow{flex:none;animation:pxpulse 1.6s ease-in-out infinite}
 @keyframes pxpulse{0%,100%{opacity:.45}50%{opacity:1}}
-.px-fields{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.px-fields{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:9px}
 .px-f{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:9px 12px}
 .px-f .ok{animation:pxok 4.5s ease-in-out infinite;animation-delay:var(--d)}@keyframes pxok{0%,100%{transform:scale(1)}8%{transform:scale(1.3)}16%{transform:scale(1)}}
 .px-f label{flex:none;font-size:10px;color:#8FA3C8;min-width:62px}
-.px-f span{flex:1;font-size:12px;font-weight:700;color:#E7ECFA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.px-f span{flex:1;min-width:0;font-size:12px;font-weight:700;color:#E7ECFA;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
 .px-f .ok{flex:none;width:14px;height:14px;border-radius:50%;background:#12B76A;position:relative}
 .px-f .ok::after{content:"";position:absolute;left:4px;top:3.5px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 
