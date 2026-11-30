@@ -438,7 +438,7 @@ function renderSteps(d){
 }
 function renderSummary(d){
   var h='<div class="sumhead '+d.tone+'"><div class="big">'+esc(d.state_ar)+'</div><div>رقم الطلب: <b dir="ltr">'+esc(d.id)+'</b></div></div>';
-  if(d.name) h+='<p class="muted">العميل: '+esc(d.name)+(d.masked_id?' &nbsp; <span dir="ltr">'+esc(d.masked_id)+'</span>':'')+'</p>';
+  if(d.name) h+='<p class="muted">العميل: '+esc(d.name)+(d.masked_id?' &nbsp; <span dir="ltr">'+esc((d.contract&&d.contract.national_id)||d.masked_id)+'</span>':'')+'</p>';
   if(d.plan){var p=d.plan;h+='<div class="kv"><div><span>السيارة</span><b>'+esc(p.car_label)+'</b></div><div><span>كود الموديل</span><b dir="ltr">'+esc(p.model_code)+'</b></div><div><span>السعر</span><b>'+egp(p.price_egp)+'</b></div><div><span>الدفعة المقدمة</span><b>'+egp(p.down_payment_egp)+'</b></div><div><span>المدة</span><b>'+p.months+' شهر</b></div><div><span>القسط الشهري</span><b>'+egp(p.monthly_egp)+'</b></div></div>';}
   return h;
 }
@@ -466,7 +466,7 @@ function renderPaper(d,p,m,now,first){
     +'<h1 class="ttl">عقد بيع بالتقسيط مع الاحتفاظ بالملكية</h1>'
     +'<p class="sub">نسخة ورقية للتوقيع الحي والبصمة، تُحفظ ضمن ملف الطلب لدى البائع</p>'
     +'<h2 class="sec">إقرار المشتري</h2>'
-    +'<div class="decl"><p>أقر أنا/ <b>'+esc(d.name)+'</b>، حامل بطاقة الرقم القومي <b dir="ltr">'+esc(d.masked_id)+'</b>'+(d.birth?'، المولود في <b dir="ltr">'+esc(d.birth)+'</b>':'')+(d.address?'، والمقيم في <b>'+esc(d.address)+'</b>':'')+'، بأنني:</p>'
+    +'<div class="decl"><p>أقر أنا/ <b>'+esc(d.name)+'</b>، حامل بطاقة الرقم القومي <b dir="ltr">'+esc((d.contract&&d.contract.national_id)||d.masked_id)+'</b>'+(d.birth?'، المولود في <b dir="ltr">'+esc(d.birth)+'</b>':'')+(d.address?'، والمقيم في <b>'+esc(d.address)+'</b>':'')+'، بأنني:</p>'
     +'<ol class="dec"><li>قدمت بطاقة هويتي وصورتي الشخصية للبائع وتم التحقق منهما إلكترونيًا ضمن الطلب رقم <b dir="ltr">'+esc(d.id)+'</b>.</li>'
     +'<li>اطّلعت على هذا العقد كاملًا وفهمت بنوده وقبلتها دون إكراه.</li>'
     +'<li>أتعهد بسداد الأقساط في مواعيد استحقاقها الموضحة في هذا العقد.</li>'
@@ -518,7 +518,7 @@ fetch(B+'ox-track-api?id='+encodeURIComponent(q('id'))).then(function(r){return 
   var band=d.state==='APPROVED'?'<div class="band ok">تمت الموافقة على الطلب. العقد جاهز للتوقيع.</div>':'<div class="band warn">العقد جاهز، لكنه لا يسري إلا بعد اعتماد الطلب ('+esc(d.state_ar)+'). التوقيع الآن يسجّل موافقتك المشروطة.</div>';
   var sch='';for(var i=1;i<=p.months;i++){if(i<=3||i===p.months)sch+='<tr><td>'+i+'</td><td>'+fd(addMonths(first,i-1))+'</td><td>'+egp(p.monthly_egp)+'</td></tr>';else if(i===4)sch+='<tr><td colspan="3" class="small">... وبنفس القسط حتى القسط الأخير</td></tr>';}
   var h=band+'<h2>عقد بيع بالتقسيط رقم '+esc(d.id)+'</h2><p class="muted">تاريخ إعداد العقد: '+fd(now)+'</p>'
-  +'<h3>١) أطراف العقد</h3><ol><li><b>البائع:</b> '+esc(m.name||'المعرض')+(m.city?' - '+esc(m.city):'')+'.</li><li><b>المشتري:</b> '+esc(d.name)+'، رقم قومي <span dir="ltr">'+esc(d.masked_id)+'</span>'+(d.birth?'، تاريخ الميلاد '+esc(d.birth):'')+(d.address?'، العنوان: '+esc(d.address):'')+'. البيانات مأخوذة من بطاقة الهوية التي تم فحصها في الطلب.</li></ol>'
+  +'<h3>١) أطراف العقد</h3><ol><li><b>البائع:</b> '+esc(m.name||'المعرض')+(m.city?' - '+esc(m.city):'')+'.</li><li><b>المشتري:</b> '+esc(d.name)+'، رقم قومي <span dir="ltr">'+esc((d.contract&&d.contract.national_id)||d.masked_id)+'</span>'+(d.birth?'، تاريخ الميلاد '+esc(d.birth):'')+(d.address?'، العنوان: '+esc(d.address):'')+'. البيانات مأخوذة من بطاقة الهوية التي تم فحصها في الطلب.</li></ol>'
   +'<h3>٢) المبيع</h3><p>السيارة: '+esc(p.car_label)+'، كود الموديل <span dir="ltr">'+esc(p.model_code)+'</span>، السعر النقدي '+egp(p.price_egp)+'.</p>'
   +'<h3>٣) الدفعة المقدمة ومبلغ التمويل</h3><p>الدفعة المقدمة '+egp(p.down_payment_egp)+'، ومبلغ التمويل '+egp(p.financed_egp)+'.</p>'
   +'<h3>٤) الأقساط</h3><p>مصروفات إدارية '+egp(p.fee_egp)+'، وعائد ثابت '+egp(p.markup_egp)+' (١٫٥٪ شهريًا على مبلغ التمويل). إجمالي المستحق '+egp(p.total_due_egp)+' يُسدَّد على '+p.months+' قسط شهري، قيمة القسط '+egp(p.monthly_egp)+'. يستحق القسط الأول في '+fd(first)+' ثم في نفس اليوم من كل شهر.</p><table class="t"><tr><th>القسط</th><th>تاريخ الاستحقاق</th><th>القيمة</th></tr>'+sch+'</table>'
