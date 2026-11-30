@@ -50,6 +50,7 @@ css.textContent=[
 '#obxw .ft button{border:0;background:var(--w-me);color:#fff;border-radius:12px;padding:0 14px;cursor:pointer;font-weight:600;font-family:inherit}',
 '#obxw[dir=rtl] .m,#obxw[dir=rtl] .hd,#obxw[dir=rtl] .ft input,#obxw[dir=rtl] .chips{direction:rtl}',
 '@media(max-width:520px){#obxw{left:12px;bottom:12px}#obxw .panel{position:fixed;left:10px;right:10px;bottom:84px;width:auto;height:min(540px,calc(100vh - 110px))}}',
+'@media(max-width:520px){html,body{overflow-x:clip!important}}',
 '@media print{#obxw{display:none!important}}'
 ].join('\n');
 document.head.appendChild(css);
