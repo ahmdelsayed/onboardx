@@ -1,9 +1,0 @@
-/* Car photos: Wikimedia Commons, credits in assets/cars/ATTRIBUTION.md */
-(function(){
-var MAP=[["corolla cross","toyota-corolla-cross"],["corolla","toyota-corolla"],["yaris","toyota-yaris"],["hilux","toyota-hilux"],["accent","hyundai-accent"],["elantra","hyundai-elantra"],["creta","hyundai-creta"],["tucson","hyundai-tucson"],["picanto","kia-picanto"],["cerato","kia-cerato"],["sonet","kia-sonet"],["sportage","kia-sportage"],["sunny","nissan-sunny"],["sentra","nissan-sentra"],["kicks","nissan-kicks"],["qashqai","nissan-qashqai"],["optra","chevrolet-optra"],["captiva","chevrolet-captiva"],["mg5","mg-5"],["zs","mg-zs"],["hs","mg-hs"],["arrizo","chery-arrizo5"],["tiggo 7","chery-tiggo7"],["tiggo 8","chery-tiggo8"],["swift","suzuki-swift"],["dzire","suzuki-dzire"],["octavia","skoda-octavia"],["kodiaq","skoda-kodiaq"],["duster","renault-duster"],["301","peugeot-301"],["dolphin","byd-dolphin"],["320i","bmw-320i"]];
-var PH="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><rect width="640" height="400" fill="#c9d3ea"/><path d="M120 250l36-70c8-16 20-24 38-24h200c16 0 30 8 40 22l46 58c20 4 30 14 30 32v18H90v-18c0-10 10-16 30-18z" fill="#8c9bc4"/><circle cx="196" cy="294" r="34" fill="#5b6a99"/><circle cx="444" cy="294" r="34" fill="#5b6a99"/></svg>');
-var B=(document.currentScript&&document.currentScript.src||'').replace(/cars\.js.*$/,'');
-window.carKey=function(model){var m=String(model||'').toLowerCase();for(var i=0;i<MAP.length;i++){var k=MAP[i][0];if(m===k||m.indexOf(k)===0||(k.length>3&&m.indexOf(k)>=0))return MAP[i][1];}return null;};
-window.carImg=function(model,cls){var k=window.carKey(model);var s=k?B+'cars/'+k+'.webp':PH;
-return '<img class="cimg '+(cls||'')+'" src="'+s+'" alt="" loading="lazy" decoding="async" width="640" height="400" onerror="this.onerror=null;this.src=\''+PH+'\'">';};
-})();
