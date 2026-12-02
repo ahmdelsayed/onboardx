@@ -129,8 +129,8 @@ screenshots/  images used in this README
 
 OnboardX was designed and built as a graduation project by a five-person team:
 
-1. Ahmed ELsayed Ali Abdelaal
-2. Shenouda Romany Zekry Bekhit
-3. Malak Khaled Selim Abdelhamid
-4. Basmala Talal Ahmed Mohamed
-5. Maryam Hany Desouky Ahmed
+- Ahmed ELsayed Ali Abdelaal
+- Shenouda Romany Zekry Bekhit
+- Malak Khaled Selim Abdelhamid
+- Basmala Talal Ahmed Mohamed
+- Maryam Hany Desouky Ahmed
