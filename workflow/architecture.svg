@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <rect width="980" height="560" fill="#0d1117"/>
+  <style>
+    .box{fill:#161b22;stroke:#30363d;stroke-width:1.5}
+    .hl{stroke:#58a6ff}
+    .t{fill:#e6edf3;font-size:14px;font-weight:600}
+    .s{fill:#8b949e;font-size:11px}
+    .lbl{fill:#79c0ff;font-size:10.5px}
+    .arr{stroke:#8b949e;stroke-width:1.4;fill:none;marker-end:url(#a)}
+    .arrb{stroke:#58a6ff;stroke-width:1.6;fill:none;marker-end:url(#ab)}
+    .warn{fill:#d29922;font-size:10.5px}
+  </style>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="#8b949e"/></marker>
+    <marker id="ab" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="#58a6ff"/></marker>
+  </defs>
+
+  <text x="24" y="34" class="t" font-size="16">OnboardX architecture</text>
+  <text x="24" y="52" class="s">one static site, one n8n workflow, managed services around it</text>
+
+  <!-- users -->
+  <rect x="24" y="96" width="150" height="64" rx="8" class="box"/>
+  <text x="99" y="122" text-anchor="middle" class="t">Customer</text>
+  <text x="99" y="140" text-anchor="middle" class="s">phone or desktop</text>
+
+  <rect x="24" y="400" width="150" height="64" rx="8" class="box"/>
+  <text x="99" y="426" text-anchor="middle" class="t">Reviewer</text>
+  <text x="99" y="444" text-anchor="middle" class="s">employee / manager</text>
+
+  <!-- site -->
+  <rect x="240" y="180" width="190" height="200" rx="10" class="box hl"/>
+  <text x="335" y="208" text-anchor="middle" class="t">OnboardX site</text>
+  <text x="335" y="226" text-anchor="middle" class="s">GitHub Pages (docs/)</text>
+  <text x="335" y="252" text-anchor="middle" class="s">static HTML/CSS/JS</text>
+  <text x="335" y="270" text-anchor="middle" class="s">Arabic + English</text>
+  <text x="335" y="296" text-anchor="middle" class="s">application, catalog,</text>
+  <text x="335" y="312" text-anchor="middle" class="s">contract, tracking,</text>
+  <text x="335" y="328" text-anchor="middle" class="s">review desk, analytics</text>
+  <text x="335" y="356" text-anchor="middle" class="s">no server of its own</text>
+
+  <!-- n8n -->
+  <rect x="500" y="150" width="220" height="260" rx="10" class="box hl"/>
+  <text x="610" y="178" text-anchor="middle" class="t">n8n Cloud workflow</text>
+  <text x="610" y="196" text-anchor="middle" class="s">323 nodes, 53 sticky notes</text>
+  <text x="610" y="222" text-anchor="middle" class="s">webhooks: /webhook/ox-*</text>
+  <text x="610" y="248" text-anchor="middle" class="s">intake pipeline</text>
+  <text x="610" y="266" text-anchor="middle" class="s">review + staff API</text>
+  <text x="610" y="284" text-anchor="middle" class="s">sessions and auth</text>
+  <text x="610" y="302" text-anchor="middle" class="s">support assistant</text>
+  <text x="610" y="320" text-anchor="middle" class="s">tracking + stats</text>
+  <text x="610" y="352" text-anchor="middle" class="s">every site action is one</text>
+  <text x="610" y="368" text-anchor="middle" class="s">HTTPS call to a webhook</text>
+
+  <!-- services -->
+  <g>
+    <rect x="786" y="76" width="170" height="56" rx="8" class="box"/>
+    <text x="871" y="100" text-anchor="middle" class="t">OCR.space</text>
+    <text x="871" y="117" text-anchor="middle" class="s">ID photos to raw text</text>
+
+    <rect x="786" y="142" width="170" height="56" rx="8" class="box"/>
+    <text x="871" y="166" text-anchor="middle" class="t">Groq (gpt-oss-120b)</text>
+    <text x="871" y="183" text-anchor="middle" class="s">text to clean fields, chat</text>
+
+    <rect x="786" y="208" width="170" height="56" rx="8" class="box"/>
+    <text x="871" y="232" text-anchor="middle" class="t">Face++ Compare</text>
+    <text x="871" y="249" text-anchor="middle" class="warn">off until configured</text>
+
+    <rect x="786" y="274" width="170" height="56" rx="8" class="box"/>
+    <text x="871" y="298" text-anchor="middle" class="t">Neon Postgres</text>
+    <text x="871" y="315" text-anchor="middle" class="s">system of record</text>
+
+    <rect x="786" y="340" width="170" height="56" rx="8" class="box"/>
+    <text x="871" y="364" text-anchor="middle" class="t">Google Sheets</text>
+    <text x="871" y="381" text-anchor="middle" class="s">manager review queue</text>
+
+    <rect x="786" y="406" width="170" height="56" rx="8" class="box"/>
+    <text x="871" y="430" text-anchor="middle" class="t">Google Drive</text>
+    <text x="871" y="447" text-anchor="middle" class="s">per-case photo archive</text>
+
+    <rect x="786" y="472" width="170" height="56" rx="8" class="box"/>
+    <text x="871" y="496" text-anchor="middle" class="t">SMTP</text>
+    <text x="871" y="513" text-anchor="middle" class="s">status emails</text>
+  </g>
+
+  <!-- arrows users to site -->
+  <path class="arr" d="M174,128 C210,128 210,230 240,240"/>
+  <text x="182" y="180" class="lbl">opens site</text>
+  <path class="arr" d="M174,432 C210,432 210,330 240,320"/>
+  <text x="182" y="386" class="lbl">reviews cases</text>
+
+  <!-- site to n8n -->
+  <path class="arrb" d="M430,270 L500,262"/>
+  <text x="435" y="252" class="lbl">ox-intake, ox-track</text>
+  <path class="arrb" d="M500,300 L430,308"/>
+  <text x="436" y="330" class="lbl">JSON back</text>
+  <path class="arrb" d="M430,330 L500,338"/>
+  <text x="436" y="360" class="lbl">ox-case-staff, ox-cases</text>
+
+  <!-- n8n to services -->
+  <path class="arr" d="M720,190 C750,190 756,110 786,106"/>
+  <text x="736" y="140" class="lbl">photos</text>
+  <path class="arr" d="M720,220 C750,220 756,176 786,172"/>
+  <text x="738" y="196" class="lbl">card text</text>
+  <path class="arr" d="M720,250 C750,250 756,240 786,238"/>
+  <text x="724" y="224" class="lbl">selfie pair</text>
+  <path class="arr" d="M720,290 L786,300"/>
+  <text x="740" y="286" class="lbl">SQL</text>
+  <path class="arr" d="M720,320 C750,330 756,360 786,366"/>
+  <text x="738" y="352" class="lbl">rows</text>
+  <path class="arr" d="M720,350 C750,360 756,424 786,432"/>
+  <text x="738" y="404" class="lbl">files</text>
+  <path class="arr" d="M720,380 C750,392 756,490 786,498"/>
+  <text x="738" y="452" class="lbl">mail</text>
+</svg>
