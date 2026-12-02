@@ -41,7 +41,7 @@ Importable, sanitized copy of the full workflow (no secrets): [workflow/onboardx
 
 ![Pipeline timing, one measured run](workflow/pipeline-timing.svg)
 
-Timings in the diagram are from **one real measured run** (Nov 30): 24.9 seconds from document upload to a ready contract. The design target for the full automated path is under 30 seconds. (The diagram labels are in Arabic, the language of the measured run.)
+Timings in the diagram are from **one real measured run** (Nov 30): 24.9 seconds from document upload to a ready contract. The design target for the full automated path is under 30 seconds.
 
 ## More of the site
 
@@ -73,8 +73,8 @@ Each service below says **what it is**, **which step uses it**, **what goes in**
 - **What it is:** a face-comparison API that scores how similar two faces are.
 - **Which step:** the face-check step of intake, comparing the customer's selfie against the portrait printed on the ID.
 - **Goes in:** two images, the selfie and the ID portrait.
-- **Comes out (by design):** a similarity score. Below 0.5 the case is flagged, below 0.7 it is borderline.
-- **Current status, honestly:** Face++ is designed in but **not connected yet** (no API key configured), so the face check reports **UNAVAILABLE** and the human reviewer decides instead. Nothing is faked.
+- **Comes out:** a confidence score, stored as face_similarity. Below 0.5 the case is FLAGGED, below 0.7 BORDERLINE, otherwise VERIFIED. Borderline and unavailable cases always go to a human; nothing is auto-rejected.
+- **Status, honestly:** connected and live. The measured run shows the compare step taking about 2.4 seconds. If the service were ever unreachable, the workflow would report UNAVAILABLE and send the case to human review; nothing is faked. Liveness and document authenticity are not covered by this API and are reported as "not checked", never as passed.
 
 ### Neon Postgres - the system of record
 - **What it is:** a serverless Postgres database.

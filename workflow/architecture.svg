@@ -63,7 +63,7 @@
 
     <rect x="786" y="208" width="170" height="56" rx="8" class="box"/>
     <text x="871" y="232" text-anchor="middle" class="t">Face++ Compare</text>
-    <text x="871" y="249" text-anchor="middle" class="warn">off until configured</text>
+    <text x="871" y="249" text-anchor="middle" class="s">selfie vs ID similarity</text>
 
     <rect x="786" y="274" width="170" height="56" rx="8" class="box"/>
     <text x="871" y="298" text-anchor="middle" class="t">Neon Postgres</text>
