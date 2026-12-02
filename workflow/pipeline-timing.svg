@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="732" viewBox="0 0 1240 732" font-family="IBM Plex Sans Arabic, Noto Kufi Arabic, Cairo, Arial, sans-serif">
+<rect width="1240" height="732" rx="24" fill="#0d1117"/>
+<rect x="1" y="1" width="1238" height="730" rx="23" fill="none" stroke="#232c3d" stroke-width="2"/>
+<text x="1200" y="62" text-anchor="end" font-size="30" font-weight="700" fill="#f0f3f8">رحلة الطلب من الورق إلى العقد الموقّع</text>
+<text x="1200" y="98" text-anchor="end" font-size="16" fill="#8b98ad">الأزمنة من تشغيلة حقيقية واحدة مقاسة (30 نوفمبر)، وليست متوسطًا</text>
+<circle cx="47" cy="58" r="7" fill="#5C8BFF"/>
+<text x="62" y="64" font-size="15" fill="#c7d0dd">خطوة آلية</text>
+<circle cx="177" cy="58" r="7" fill="#FFC24B"/>
+<text x="192" y="64" font-size="15" fill="#c7d0dd">قرار بشري</text>
+<circle cx="307" cy="58" r="7" fill="#3ecf8e"/>
+<text x="322" y="64" font-size="15" fill="#c7d0dd">بإيقاع العميل</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C8BFF"/></marker></defs>
+<rect x="840" y="150" width="360" height="132" rx="16" fill="#1c2a24" stroke="#2c3a4f" stroke-width="1.5"/>
+<circle cx="1170" cy="180" r="17" fill="#3ecf8e"/>
+<text x="1170" y="186" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">01</text>
+<text x="1142" y="187" text-anchor="end" font-size="18" font-weight="700" fill="#eef2f8">تسجيل الدخول واختيار المنتج</text>
+<text x="1180" y="222" text-anchor="end" font-size="14" fill="#93a1b5">حاسبة القسط فورية</text>
+<rect x="1043" y="244" width="141" height="26" rx="13" fill="#0d1117" stroke="#3ecf8e" stroke-width="1.5"/>
+<text x="1113.5" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#3ecf8e">بإيقاع العميل</text>
+<line x1="838" y1="216.0" x2="822" y2="216.0" stroke="#5C8BFF" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="458" y="150" width="360" height="132" rx="16" fill="#1c2a24" stroke="#2c3a4f" stroke-width="1.5"/>
+<circle cx="788" cy="180" r="17" fill="#3ecf8e"/>
+<text x="788" y="186" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">02</text>
+<text x="760" y="187" text-anchor="end" font-size="18" font-weight="700" fill="#eef2f8">رفع البطاقة (وجهين) + سيلفي</text>
+<text x="798" y="222" text-anchor="end" font-size="14" fill="#93a1b5">من كاميرا الموبايل مباشرة</text>
+<rect x="661" y="244" width="141" height="26" rx="13" fill="#0d1117" stroke="#3ecf8e" stroke-width="1.5"/>
+<text x="731.5" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#3ecf8e">بإيقاع العميل</text>
+<line x1="456" y1="216.0" x2="440" y2="216.0" stroke="#5C8BFF" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="76" y="150" width="360" height="132" rx="16" fill="#1b2735" stroke="#2c3a4f" stroke-width="1.5"/>
+<circle cx="406" cy="180" r="17" fill="#5C8BFF"/>
+<text x="406" y="186" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">03</text>
+<text x="378" y="187" text-anchor="end" font-size="18" font-weight="700" fill="#eef2f8">OCR يقرأ البطاقة</text>
+<text x="416" y="222" text-anchor="end" font-size="14" fill="#93a1b5">الوجهان معًا</text>
+<rect x="351" y="244" width="69" height="26" rx="13" fill="#0d1117" stroke="#5C8BFF" stroke-width="1.5"/>
+<text x="385.5" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#5C8BFF">1.8 ث</text>
+<path d="M 256.0 284 L 256.0 293.0 L 1020.0 293.0 L 1020.0 300" fill="none" stroke="#5C8BFF" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="840" y="304" width="360" height="132" rx="16" fill="#1b2735" stroke="#2c3a4f" stroke-width="1.5"/>
+<circle cx="1170" cy="334" r="17" fill="#5C8BFF"/>
+<text x="1170" y="340" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">04</text>
+<text x="1142" y="341" text-anchor="end" font-size="18" font-weight="700" fill="#eef2f8">استخراج الحقول بالذكاء الاصطناعي</text>
+<text x="1180" y="376" text-anchor="end" font-size="14" fill="#93a1b5">تعبئة تلقائية للنموذج</text>
+<rect x="1115" y="398" width="69" height="26" rx="13" fill="#0d1117" stroke="#5C8BFF" stroke-width="1.5"/>
+<text x="1149.5" y="416" text-anchor="middle" font-size="14" font-weight="700" fill="#5C8BFF">2.9 ث</text>
+<line x1="838" y1="370.0" x2="822" y2="370.0" stroke="#5C8BFF" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="458" y="304" width="360" height="132" rx="16" fill="#1b2735" stroke="#2c3a4f" stroke-width="1.5"/>
+<circle cx="788" cy="334" r="17" fill="#5C8BFF"/>
+<text x="788" y="340" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">05</text>
+<text x="760" y="341" text-anchor="end" font-size="18" font-weight="700" fill="#eef2f8">التحقق من الرقم القومي</text>
+<text x="798" y="376" text-anchor="end" font-size="14" fill="#93a1b5">المحافظة والميلاد والتكرار</text>
+<rect x="733" y="398" width="69" height="26" rx="13" fill="#0d1117" stroke="#5C8BFF" stroke-width="1.5"/>
+<text x="767.5" y="416" text-anchor="middle" font-size="14" font-weight="700" fill="#5C8BFF">1.8 ث</text>
+<line x1="456" y1="370.0" x2="440" y2="370.0" stroke="#5C8BFF" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="76" y="304" width="360" height="132" rx="16" fill="#1b2735" stroke="#2c3a4f" stroke-width="1.5"/>
+<circle cx="406" cy="334" r="17" fill="#5C8BFF"/>
+<text x="406" y="340" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">06</text>
+<text x="378" y="341" text-anchor="end" font-size="18" font-weight="700" fill="#eef2f8">مطابقة الوجه Face++</text>
+<text x="416" y="376" text-anchor="end" font-size="14" fill="#93a1b5">سيلفي × صورة البطاقة</text>
+<rect x="351" y="398" width="69" height="26" rx="13" fill="#0d1117" stroke="#5C8BFF" stroke-width="1.5"/>
+<text x="385.5" y="416" text-anchor="middle" font-size="14" font-weight="700" fill="#5C8BFF">2.4 ث</text>
+<path d="M 256.0 438 L 256.0 447.0 L 1020.0 447.0 L 1020.0 454" fill="none" stroke="#5C8BFF" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="840" y="458" width="360" height="132" rx="16" fill="#1b2735" stroke="#2c3a4f" stroke-width="1.5"/>
+<circle cx="1170" cy="488" r="17" fill="#5C8BFF"/>
+<text x="1170" y="494" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">07</text>
+<text x="1142" y="495" text-anchor="end" font-size="18" font-weight="700" fill="#eef2f8">فحص العقوبات ودرجة الثقة</text>
+<text x="1180" y="530" text-anchor="end" font-size="14" fill="#93a1b5">UN + القائمة المصرية</text>
+<rect x="1115" y="552" width="69" height="26" rx="13" fill="#0d1117" stroke="#5C8BFF" stroke-width="1.5"/>
+<text x="1149.5" y="570" text-anchor="middle" font-size="14" font-weight="700" fill="#5C8BFF">0.5 ث</text>
+<line x1="838" y1="524.0" x2="822" y2="524.0" stroke="#5C8BFF" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="458" y="458" width="360" height="132" rx="16" fill="#2a2333" stroke="#2c3a4f" stroke-width="1.5"/>
+<circle cx="788" cy="488" r="17" fill="#FFC24B"/>
+<text x="788" y="494" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">08</text>
+<text x="760" y="495" text-anchor="end" font-size="18" font-weight="700" fill="#eef2f8">المراجعة البشرية</text>
+<text x="798" y="530" text-anchor="end" font-size="14" fill="#93a1b5">قرار الموظف/المدير — لا اعتماد آلي</text>
+<rect x="670" y="552" width="132" height="26" rx="13" fill="#0d1117" stroke="#FFC24B" stroke-width="1.5"/>
+<text x="736.0" y="570" text-anchor="middle" font-size="14" font-weight="700" fill="#FFC24B">قرار الإنسان</text>
+<line x1="456" y1="524.0" x2="440" y2="524.0" stroke="#5C8BFF" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="76" y="458" width="360" height="132" rx="16" fill="#1b2735" stroke="#2c3a4f" stroke-width="1.5"/>
+<circle cx="406" cy="488" r="17" fill="#5C8BFF"/>
+<text x="406" y="494" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">09</text>
+<text x="378" y="495" text-anchor="end" font-size="18" font-weight="700" fill="#eef2f8">توليد العقد وملف الحالة</text>
+<text x="416" y="530" text-anchor="end" font-size="14" fill="#93a1b5">PDF + رفع وأرشفة</text>
+<rect x="351" y="552" width="69" height="26" rx="13" fill="#0d1117" stroke="#5C8BFF" stroke-width="1.5"/>
+<text x="385.5" y="570" text-anchor="middle" font-size="14" font-weight="700" fill="#5C8BFF">8.6 ث</text>
+<text x="620.0" y="688" text-anchor="middle" font-size="17" font-weight="600" fill="#c7d0dd">تشغيلة مقاسة: من رفع المستندات حتى العقد الجاهز 24.9 ثانية — والقرار النهائي دائمًا لإنسان</text>
+</svg>
