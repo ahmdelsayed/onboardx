@@ -821,5 +821,12 @@ document.querySelectorAll('.rolecard').forEach(function(c){
 });
 })();
 </script>
-<script src="https://ahmdelsayed.github.io/onboardx/widget.js" defer></script></body>
+<script src="https://ahmdelsayed.github.io/onboardx/widget.js" defer></script><script>
+/* Stale session guard: if a saved staff token is no longer valid on the backend
+   (e.g. after an instance move), clear it so the public navbar and pages render correctly. */
+(function(){var t=localStorage.getItem('obx-token');if(!t||t==='demo')return;
+fetch('https://medo5555.app.n8n.cloud/webhook/ox-me?token='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+if(!d||!d.ok){['obx-token','obx-name','obx-role'].forEach(function(k){localStorage.removeItem(k)});location.reload();}}).catch(function(){});})();
+</script>
+</body>
 </html>

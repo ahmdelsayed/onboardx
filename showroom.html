@@ -472,13 +472,13 @@ function editBox(){
   e.innerHTML='<h3>تعديل الكتالوج</h3><p class="muted">كتالوج السيارات بيتعدل دلوقتي من Google Sheet مباشرة، وأي تعديل بيظهر على الموقع فورا: <a href="https://docs.google.com/spreadsheets/d/1OAhv4uPG6cVFIqcCR_D22m29vNcNPrBCjHF5UfYCkT0/edit" target="_blank" rel="noopener">افتح كتالوج السيارات</a></p>';
 }
 function load(){
-  fetch(B+'ox-showroom-api?m='+encodeURIComponent(M)).then(function(r){return r.json();}).then(function(d){
+  fetch(B+'ox-showroom-api?m='+encodeURIComponent(M)).then(function(r){return Promise.resolve(r.json()).catch(function(){return{ok:false,error:'auth_required'}});}).then(function(d){
     if(d.merchant){document.getElementById('h1').textContent=d.merchant.name;}
     CARS=d.cars||[];var bs=[];CARS.forEach(function(c){if(bs.indexOf(c.brand)<0)bs.push(c.brand);});
     document.getElementById('fb').innerHTML='<option value="">كل الماركات ('+CARS.length+')</option>'+bs.map(function(b){return '<option>'+esc(b)+'</option>';}).join('');
     drawCars();editBox();
   });
-  fetch(B+'ox-cases-api?scope='+encodeURIComponent(M)+'&token='+encodeURIComponent(TOKEN)).then(function(r){return r.json();}).then(function(d){if(d&&!d.ok&&d.error==='auth_required'){CUST=[];document.getElementById('nocust').innerHTML='سجّل دخولك كموظف عشان تشوف طلبات المعرض: <a href="'+G+'index.html">تسجيل الدخول</a>';}else{CUST=d.cases||[];}var s=document.getElementById('fst');s.innerHTML='<option value="">كل الحالات</option>'+Object.keys(STS).map(function(k){return '<option value="'+k+'">'+STS[k][0]+'</option>';}).join('');drawCust();});
+  fetch(B+'ox-cases-api?scope='+encodeURIComponent(M)+'&token='+encodeURIComponent(TOKEN)).then(function(r){return Promise.resolve(r.json()).catch(function(){return{ok:false,error:'auth_required'}});}).then(function(d){if(d&&!d.ok&&d.error==='auth_required'){CUST=[];document.getElementById('nocust').innerHTML='سجّل دخولك كموظف عشان تشوف طلبات المعرض: <a href="'+G+'index.html">تسجيل الدخول</a>';}else{CUST=d.cases||[];}var s=document.getElementById('fst');s.innerHTML='<option value="">كل الحالات</option>'+Object.keys(STS).map(function(k){return '<option value="'+k+'">'+STS[k][0]+'</option>';}).join('');drawCust();});
 }
 document.getElementById('fday').onchange=drawCust;document.getElementById('fst').onchange=drawCust;document.getElementById('fq').oninput=drawCars;document.getElementById('fb').onchange=drawCars;
 qr();load();
