@@ -114,3 +114,13 @@ docs/         the live site (GitHub Pages serves this folder)
 workflow/     the n8n workflow export (sanitized) + diagrams
 screenshots/  images used in this README
 ```
+
+## Team
+
+OnboardX was designed and built as a graduation project by a five-person team:
+
+1. Ahmed ELsayed Ali Abdelaal
+2. Shenouda Romany Zekry Bekhit
+3. Malak Khaled Selim Abdelhamid
+4. Basmala Talal Ahmed Mohamed
+5. Maryam Hany Desouky Ahmed
