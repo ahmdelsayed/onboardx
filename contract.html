@@ -438,7 +438,7 @@ select.f,input.f{width:100%;padding:12px 14px;border:1.5px solid var(--line);bor
 <div id="paper" dir="rtl" lang="ar"></div>
 <script src="assets/qrcode.min.js"></script><script>
 
-var B='https://ahmedalsayed102005.app.n8n.cloud/webhook/';var G='https://ahmdelsayed.github.io/onboardx/';
+var B='https://medo5555.app.n8n.cloud/webhook/';var G='https://ahmdelsayed.github.io/onboardx/';
 var GOV={Cairo:'القاهرة',Giza:'الجيزة',Alexandria:'الإسكندرية',Dakahlia:'الدقهلية',Sharqia:'الشرقية',Qalyubia:'القليوبية',Gharbia:'الغربية',Monufia:'المنوفية',Beheira:'البحيرة',Kafr_El_Sheikh:'كفر الشيخ','Kafr El Sheikh':'كفر الشيخ',Damietta:'دمياط','Port Said':'بورسعيد',Ismailia:'الإسماعيلية',Suez:'السويس',Fayoum:'الفيوم','Beni Suef':'بني سويف',Minya:'المنيا',Assiut:'أسيوط',Sohag:'سوهاج',Qena:'قنا',Luxor:'الأقصر',Aswan:'أسوان','Red Sea':'البحر الأحمر','New Valley':'الوادي الجديد',Matrouh:'مطروح','North Sinai':'شمال سيناء','South Sinai':'جنوب سيناء'};
 function govAr(g){return GOV[g]||g||'';}
 
@@ -670,7 +670,7 @@ var ctl=document.querySelector('.nav .ctl');
 if(ctl&&r){var chip=document.createElement('button');chip.className='ibtn';chip.type='button';chip.title='تسجيل خروج';
  chip.style.cssText='font-weight:700;font-size:12.5px;padding-inline:10px';
  chip.textContent={manager:'مدير',employee:'موظف',user:'عميل'}[r]||r;
- chip.onclick=function(){var t=localStorage.getItem('obx-token');if(t&&r!=='user')fetch('https://ahmedalsayed102005.app.n8n.cloud/webhook/ox-logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t})});['obx-token','obx-name','obx-role'].forEach(function(k){localStorage.removeItem(k)});location.href='https://ahmdelsayed.github.io/onboardx/index.html';};
+ chip.onclick=function(){var t=localStorage.getItem('obx-token');if(t&&r!=='user')fetch('https://medo5555.app.n8n.cloud/webhook/ox-logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t})});['obx-token','obx-name','obx-role'].forEach(function(k){localStorage.removeItem(k)});location.href='https://ahmdelsayed.github.io/onboardx/index.html';};
  ctl.insertBefore(chip,ctl.firstChild);}
 if(/[?&]demo=1/.test(location.search)){var b=document.createElement('div');b.style.cssText='position:fixed;bottom:12px;inset-inline-start:12px;z-index:998;background:#B54708;color:#fff;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)';b.textContent='وضع العرض: بيانات تجريبية — الخدمة متوقفة مؤقتاً';document.body.appendChild(b);}
 }catch(e){}

@@ -2,7 +2,7 @@
    History lives in sessionStorage: survives page-to-page navigation in the tab, cleared on refresh. */
 (function(){
 if(window.__obxWidget) return; window.__obxWidget=1;
-var API='https://ahmedalsayed102005.app.n8n.cloud/webhook/ox-ask';
+var API='https://medo5555.app.n8n.cloud/webhook/ox-ask';
 var KEY='onboardx_chat_v1', OPEN='obx_chat_open';
 var T={
  ar:{title:'مساعد OnboardX',sub:'اسأل عن أي طلب أو حالة',ph:'اكتب سؤالك...',send:'إرسال',open:'افتح المساعد',close:'إغلاق',clear:'مسح المحادثة',
