@@ -21,9 +21,9 @@ Add `?demo=1` to any page to explore with clearly-marked sample data, no backend
 
 | Layer | What it is |
 |---|---|
-| **Front end** (this repo, `docs/`) | A static site on GitHub Pages. Arabic and English, three roles (customer, employee, manager), plain HTML/CSS/JS with no framework and no build step. |
+| **Front end** (this repo, `docs/`) | A static site on GitHub Pages, served straight from this repo. Arabic and English, three roles (customer, employee, manager), plain HTML/CSS/JS - no framework, no build step. |
 | **Backend** ([n8n Cloud](https://medo5555.app.n8n.cloud)) | One workflow, "OnboardX - Complete System (all-in-one)": 323 nodes and 53 sticky notes, exposed as webhooks (`/webhook/ox-*`) that serve as the site's entire API. |
-| **Data** | Neon Postgres is the system of record (applications, event log, staff accounts, sessions). Google Sheets and Drive hold the manager-facing copies, updated from it. |
+| **Data** | Neon Postgres is the system of record: applications, event log, staff accounts, sessions. Google Sheets and Drive carry the manager-facing copies, kept in sync from it. |
 
 One journey, end to end: the customer captures their ID (front and back) and a selfie, then picks an installment plan. OCR reads the card (OCR.space, Arabic), an AI model extracts the fields (Groq, gpt-oss-120b), and the workflow runs national-ID validation, a duplicate check, a face match (Face++), sanctions screening (UN + Egyptian list) and a confidence score. **A human reviewer then decides** - the system never auto-approves - and the customer signs the contract right on the site.
 
@@ -35,7 +35,7 @@ Every site action that needs data is one HTTPS call to an `ox-*` webhook. The wo
 
 ## ⚙️ The workflow (n8n)
 
-The full map - 323 nodes on one canvas:
+The whole system on one canvas - 323 nodes:
 
 ![Full workflow canvas, 323 nodes](screenshots/canvas-full.png)
 
@@ -47,7 +47,7 @@ The intake pipeline up close: the webhook receives the application, the ID photo
 
 ![Pipeline timing, one measured run](workflow/pipeline-timing.svg)
 
-These timings come from **one real measured run** (Nov 30): 24.9 seconds from document upload to a ready contract. The design target for the full automated path is under 30 seconds.
+Every number in that diagram comes from **one real measured run** (Nov 30): 24.9 seconds from document upload to a ready contract. The design target for the full automated path is under 30 seconds.
 
 ## 🖼️ A look around
 
@@ -101,10 +101,10 @@ Each service below says **what it is**, **which step uses it**, **what goes in**
 - **Comes out:** a per-case folder of evidence, linked from the review desk so the reviewer sees the originals.
 
 ### SMTP - email notifications
-- **What it is:** plain email sending.
-- **Which step:** status changes the customer should hear about: received, approved, rejected, contract ready.
-- **Goes in:** the customer's email address and a templated message.
-- **Comes out:** an email in the customer's inbox.
+- **What it is:** plain email sending through a configured SMTP account.
+- **Which steps:** the final decision, and compliance holds. Node 8.3 emails the applicant once a decision exists: approved (with the contract-signing link and plan details), under review (with a tracking link and a one-business-day promise), or rejected. Node 8.5 emails the merchant, but only when a merchant address was provided. On a compliance hold, node 7.8 emails the human officer Approve/Reject links, and the click resumes the run.
+- **Goes in:** the applicant's (and merchant's) address plus a message written from the decision itself. Every message ends with a visible "[AI] automated message" disclosure line.
+- **Comes out:** the decision email in the applicant's inbox, with every send logged to the event log as sent, failed or no address.
 
 ## 🛠️ Languages and tech
 
