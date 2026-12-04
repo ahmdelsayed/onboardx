@@ -432,11 +432,12 @@ var DEMO=/[?&]demo=1/.test(location.search);var TOK=localStorage.getItem('obx-to
 var DEMO_REVIEW={"ok": true, "cases": [{"application_id": "OBX-DEMO01", "first_name": "كريم محمد السيد", "masked_id": "298***********14", "car_label": "Hyundai Elantra CN7 2024", "state": "IN_REVIEW", "reasons_ar": ["تطابق محتمل يحتاج عين بشرية"], "created_at": "2026-11-27T18:42:00Z"}]};
 function loadCases(scope){
 document.getElementById('tb').innerHTML='<tr><td class="muted">جاري التحميل...</td></tr>';
-(DEMO?Promise.resolve({json:function(){return DEMO_REVIEW;}}):fetch(B+'ox-cases-api?scope='+scope+'&token='+encodeURIComponent(TOK))).then(function(r){return Promise.resolve(r.json()).catch(function(){return{ok:false,error:'auth_required'}});}).then(function(d){if(d&&!d.ok&&d.error==='auth_required'){['obx-token','obx-name','obx-role'].forEach(function(k){localStorage.removeItem(k)});location.replace(G+'index.html');return;}
+(DEMO?Promise.resolve({json:function(){return DEMO_REVIEW;}}):fetch(B+'ox-cases-api?scope='+scope+'&token='+encodeURIComponent(TOK))).then(function(r){return Promise.resolve(r.json()).catch(function(){return{ok:false,error:'auth_required'}});}).then(window.obxPaint=function(d){window.__oxd=d;if(d&&!d.ok&&d.error==='auth_required'){['obx-token','obx-name','obx-role'].forEach(function(k){localStorage.removeItem(k)});location.replace(G+'index.html');return;}
   var rows=d.cases||[],h='<tr><th>رقم الطلب</th><th>العميل</th><th>السيارة</th><th>الحالة</th><th>سبب المراجعة</th><th>الوقت</th></tr>';
   rows.forEach(function(c){var s=STS[c.state]||[c.state,''];h+='<tr><td><a dir="ltr" href="'+G+'review-case.html?id='+encodeURIComponent(c.application_id)+(DEMO?'&demo=1':'')+'">'+esc(c.application_id)+'</a></td><td>'+esc(c.first_name||'-')+'<div class="small" dir="ltr">'+esc(c.masked_id||'')+'</div></td><td>'+esc(c.car_label||'-')+'</td><td><span class="badge2 '+s[1]+'">'+s[0]+'</span></td><td class="small">'+(c.recommendation_ar?('<b>'+esc(c.recommendation_ar)+'</b> · '):'')+esc((c.reasons_ar||[]).join('، ')||'-')+'</td><td>'+dt(c.created_at)+'</td></tr>';});
   document.getElementById('tb').innerHTML=h;document.getElementById('none').textContent=rows.length?'':(scope==='all'?'لا توجد طلبات بعد.':'لا توجد حالات منتظرة. كل الطلبات إما محسومة أو لم تصل بعد.');
 }).catch(function(){document.getElementById('tb').innerHTML='<tr><td class="err">تعذر تحميل القائمة.</td></tr>';});
+window.obxRerender=function(){try{if(window.__oxd)window.obxPaint(window.__oxd)}catch(e){}};
 }
 function setScope(scope){document.getElementById('tabReview').className=scope==='review'?'btn':'btn ghost';document.getElementById('tabAll').className=scope==='all'?'btn':'btn ghost';loadCases(scope);}
 document.getElementById('tabReview').onclick=function(){setScope('review')};
@@ -477,7 +478,7 @@ function apply(){busy=true;walk(document.body);doTitle();busy=false}
 var mo=new MutationObserver(function(ms){if(busy)return;busy=true;ms.forEach(function(m){if(m.type==='characterData')doText(m.target);else if(m.type==='attributes')doEl(m.target);else m.addedNodes.forEach(function(n){walk(n)})});busy=false});
 function setLang(l,keep){cur=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('obx-lang',l)}catch(e){}
  if(document.body.classList.contains('app')&&typeof toggleLang==='function'&&typeof lang!=='undefined'&&lang!==l){toggleLang()}
- apply();var b=document.getElementById('lgBtn');if(b)b.textContent=l==='ar'?'EN':'ع';
+ apply();if(window.obxRerender){try{window.obxRerender()}catch(e){}}var b=document.getElementById('lgBtn');if(b)b.textContent=l==='ar'?'EN':'ع';
  var j=document.querySelector('.links');if(j)j.classList.remove('open')}
 function setTheme(t){root.dataset.theme=t;try{localStorage.setItem('obx-theme',t)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#060A18':'#F6F8FD'}
 window.obxLang=setLang;window.obxTheme=setTheme;
