@@ -10,7 +10,7 @@
 
 [![Live site](https://img.shields.io/badge/Live_Site-Open_OnboardX-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white)](https://ahmdelsayed.github.io/onboardx/)
 [![Sanitized workflow export](https://img.shields.io/badge/Workflow_JSON-Sanitized_Export-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)](workflow/onboardx-workflow.json)
-[![Documentation](https://img.shields.io/badge/Documentation-PDF-d32f2f?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](OnboardX-Documentation.pdf)
+[![Project Documentation](https://img.shields.io/badge/Project_Documentation-PDF-d32f2f?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](OnboardX-Project-Documentation.pdf)
 
 Add `?demo=1` to any page to explore with clearly-marked sample data, no backend needed.
 
