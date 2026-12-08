@@ -44,9 +44,9 @@ The whole system on one canvas - 323 nodes:
 
 *The one-page summary prepared for DEPI: the problem, the four-step flow, the architecture and stack, the delivery timeline and what comes next.*
 
-The intake pipeline up close: the ID photos go to OCR.space, the text is masked, the AI model pulls the card fields out of it, and the duplicate check runs against past applications:
+The intake pipeline up close: the ID photos go to OCR.space, the text is masked, and the AI model pulls the card fields out of it:
 
-![Intake pipeline on the canvas: OCR, masking, AI field extraction, duplicate check](screenshots/canvas-intake.png)
+![Intake pipeline on the canvas: OCR, masking, AI field extraction](screenshots/canvas-intake.png)
 
 ## ⏱️ The application journey, measured
 
