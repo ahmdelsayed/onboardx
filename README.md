@@ -10,7 +10,7 @@
 
 [![Live site](https://img.shields.io/badge/Live_Site-Open_OnboardX-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white)](https://ahmdelsayed.github.io/onboardx/)
 [![Sanitized workflow export](https://img.shields.io/badge/Workflow_JSON-Sanitized_Export-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)](workflow/onboardx-workflow.json)
-[![Project dossier](https://img.shields.io/badge/Project_Dossier-PDF-d32f2f?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](OnboardX-Project-Dossier.pdf)
+[![Documentation](https://img.shields.io/badge/Documentation-PDF-d32f2f?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](OnboardX-Documentation.pdf)
 
 Add `?demo=1` to any page to explore with clearly-marked sample data, no backend needed.
 
@@ -26,7 +26,7 @@ Add `?demo=1` to any page to explore with clearly-marked sample data, no backend
 | **Backend** ([n8n Cloud](https://medo5555.app.n8n.cloud)) | One workflow, "OnboardX - Complete System (all-in-one)": 323 nodes and 53 sticky notes, exposed as webhooks (`/webhook/ox-*`) that serve as the site's entire API. |
 | **Data** | Neon Postgres is the system of record: applications, event log, staff accounts, sessions. Google Sheets and Drive carry the manager-facing copies, kept in sync from it. |
 
-One journey, end to end: the customer captures their ID (front and back) and a selfie, then picks an installment plan. OCR reads the card (OCR.space, Arabic), an AI model extracts the fields (Groq, gpt-oss-120b), and the workflow runs national-ID validation, a duplicate check, a face match (Face++), sanctions screening (UN + Egyptian list) and a confidence score. **A human reviewer then decides** - the system never auto-approves - and the customer signs the contract right on the site.
+One journey, end to end: the customer captures their ID (front and back) and a selfie, then picks an installment plan. OCR reads the card (OCR.space, Arabic), an AI model extracts the fields (Groq, gpt-oss-120b), and the workflow runs national-ID validation, a duplicate check, a face match (Face++), sanctions screening against a fictional test-sample list (no official sync) and a confidence score. **A human reviewer then decides** - the system never auto-approves - and the customer signs the contract right on the site.
 
 ## 🏗️ System architecture
 
@@ -59,6 +59,10 @@ Every number in that diagram comes from **one real measured run** (Nov 30): 24.9
 | Staff review desk |
 |---|
 | ![Review desk with a demo case](screenshots/site-review.png) |
+
+![OnboardX project overview: the problem, the four-step flow, the architecture, the stack and the delivery timeline](screenshots/overview-infographic.png)
+
+*The one-page summary prepared for DEPI: the problem, the four-step flow, the architecture and stack, the delivery timeline and what comes next.*
 
 ## 🔌 APIs and services, in detail
 
@@ -135,9 +139,3 @@ OnboardX was designed and built as a graduation project by a five-person team:
 - Malak Khaled Selim Abdelhamid
 - Basmala Talal Ahmed Mohamed
 - Maryam Hany Desouky Ahmed
-
----
-
-![OnboardX project overview: the problem, the four-step flow, the architecture, the stack and the delivery timeline](screenshots/overview-infographic.png)
-
-*The one-page summary prepared for DEPI: the problem, the four-step flow, the architecture and stack, the delivery timeline and what comes next.*
