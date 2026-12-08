@@ -10,6 +10,11 @@
 
 [![Live site](https://img.shields.io/badge/Live_Site-Open_OnboardX-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white)](https://ahmdelsayed.github.io/onboardx/)
 [![Sanitized workflow export](https://img.shields.io/badge/Workflow_JSON-Sanitized_Export-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)](workflow/onboardx-workflow.json)
+[![Project dossier](https://img.shields.io/badge/Project_Dossier-PDF-d32f2f?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](OnboardX-Project-Dossier.pdf)
+
+![OnboardX project overview: the problem, the four-step flow, the architecture, the stack and the delivery timeline](screenshots/overview-infographic.png)
+
+*The one-page summary prepared for DEPI: the problem, the four-step flow, the architecture and stack, the delivery timeline and what comes next.*
 
 Add `?demo=1` to any page to explore with clearly-marked sample data, no backend needed.
 
