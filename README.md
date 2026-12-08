@@ -40,9 +40,13 @@ The whole system on one canvas - 323 nodes:
 
 ![Full workflow canvas, 323 nodes](screenshots/canvas-full.png)
 
-The intake pipeline up close: the webhook receives the application, the ID photos go to OCR, the AI model pulls clean fields out of the OCR text, duplicates are checked, and the application lands in Postgres and in the manager's sheet:
+![OnboardX project overview: the problem, the four-step flow, the architecture, the stack and the delivery timeline](screenshots/overview-infographic.png)
 
-![Intake pipeline on the canvas: webhook, OCR, field extraction, duplicate check, save](screenshots/canvas-intake.png)
+*The one-page summary prepared for DEPI: the problem, the four-step flow, the architecture and stack, the delivery timeline and what comes next.*
+
+The intake pipeline up close: the ID photos go to OCR.space, the text is masked, the AI model pulls the card fields out of it, and the duplicate check runs against past applications:
+
+![Intake pipeline on the canvas: OCR, masking, AI field extraction, duplicate check](screenshots/canvas-intake.png)
 
 ## ⏱️ The application journey, measured
 
@@ -59,10 +63,6 @@ Every number in that diagram comes from **one real measured run** (Nov 30): 24.9
 | Staff review desk |
 |---|
 | ![Review desk with a demo case](screenshots/site-review.png) |
-
-![OnboardX project overview: the problem, the four-step flow, the architecture, the stack and the delivery timeline](screenshots/overview-infographic.png)
-
-*The one-page summary prepared for DEPI: the problem, the four-step flow, the architecture and stack, the delivery timeline and what comes next.*
 
 ## 🔌 APIs and services, in detail
 
