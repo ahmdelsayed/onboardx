@@ -40,13 +40,13 @@ The whole system on one canvas - 323 nodes:
 
 ![Full workflow canvas, 323 nodes](screenshots/canvas-full.png)
 
-![OnboardX project overview: the problem, the four-step flow, the architecture, the stack and the delivery timeline](screenshots/overview-infographic.png)
-
-*The one-page summary prepared for DEPI: the problem, the four-step flow, the architecture and stack, the delivery timeline and what comes next.*
-
 The intake pipeline up close: the ID photos go to OCR.space, the text is masked, and the AI model pulls the card fields out of it:
 
 ![Intake pipeline on the canvas: OCR, masking, AI field extraction](screenshots/canvas-intake.png)
+
+![OnboardX project overview: the problem, the four-step flow, the architecture, the stack and the delivery timeline](screenshots/overview-infographic.png)
+
+*The one-page summary prepared for DEPI: the problem, the four-step flow, the architecture and stack, the delivery timeline and what comes next.*
 
 ## ⏱️ The application journey, measured
 
